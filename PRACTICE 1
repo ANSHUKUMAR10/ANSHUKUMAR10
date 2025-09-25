@@ -1,0 +1,75 @@
+import React from "react";
+
+class Person {
+  constructor(name, age) {
+      this.name = name;
+          this.age = age;
+            }
+
+              getInfo() {
+                  return `Name: ${this.name}, Age: ${this.age}`;
+                    }
+                    }
+
+                    class Student extends Person {
+                      constructor(name, age, course) {
+                          super(name, age);
+                              this.course = course;
+                                }
+
+                                  getInfo() {
+                                      return `Student ${super.getInfo()}, Course: ${this.course}`;
+                                        }
+                                        }
+
+                                        class Teacher extends Person {
+                                          constructor(name, age, subject) {
+                                              super(name, age);
+                                                  this.subject = subject;
+                                                    }
+
+                                                      getInfo() {
+                                                          return `Teacher ${super.getInfo()}, Subject: ${this.subject}`;
+                                                            }
+                                                            }
+
+                                                            function App() {
+                                                              const student = new Student("Alice", 20, "Computer Science");
+                                                                const teacher = new Teacher("Mr. John", 40, "Mathematics");
+
+                                                                  return (
+                                                                      <div
+                                                                            style={{
+                                                                                    height: "100vh",               // full height
+                                                                                            width: "100vw",                // full width
+                                                                                                    display: "flex",               // flexbox
+                                                                                                            justifyContent: "center",      // horizontal center
+                                                                                                                    alignItems: "center",          // vertical center
+                                                                                                                            backgroundColor: "#f3f4f6",    // halka gray bg
+                                                                                                                                  }}
+                                                                                                                                      >
+                                                                                                                                            <div
+                                                                                                                                                    style={{
+                                                                                                                                                              backgroundColor: "white",
+                                                                                                                                                                        padding: "30px",
+                                                                                                                                                                                  borderRadius: "12px",
+                                                                                                                                                                                            boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+                                                                                                                                                                                                      textAlign: "center",
+                                                                                                                                                                                                                maxWidth: "400px",
+                                                                                                                                                                                                                        }}
+                                                                                                                                                                                                                              >
+                                                                                                                                                                                                                                      <h1 style={{ fontSize: "28px", fontWeight: "bold", marginBottom: "15px" }}>
+                                                                                                                                                                                                                                                Person Class Hierarchy
+                                                                                                                                                                                                                                                        </h1>
+                                                                                                                                                                                                                                                                <h2 style={{ fontSize: "18px", fontWeight: "600", marginBottom: "15px" }}>
+                                                                                                                                                                                                                                                                          Inheritance Example in React
+                                                                                                                                                                                                                                                                                  </h2>
+                                                                                                                                                                                                                                                                                          <p style={{ marginBottom: "10px" }}>{student.getInfo()}</p>
+                                                                                                                                                                                                                                                                                                  <p>{teacher.getInfo()}</p>
+                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                              );
+                                                                                                                                                                                                                                                                                                              }
+
+                                                                                                                                                                                                                                                                                                              export default App;
+                                                                                                                                                                                                                                                                                                              
